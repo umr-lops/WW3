@@ -1169,7 +1169,7 @@ CONTAINS
             Q2PD2P=T_2P3M*(AUX01*SP1P3M - AUX07     )*CF2
             Q2PD3M=T_2P3M*(AUX01*SP1P2P - AUX08     )*CF3
             Q2MD0 =T_2M3P*(AUX05*V1_4   - SP1P*AUX06)*CF0
-            Q2MD1 =T_2M3P*(AUX03        - SP0 *AUX06)*CF1
+            Q2MD1 =T_2M3P*(AUX05        - SP0 *AUX06)*CF1  ! bux fix from Aron: AUX03 -> AUX05
             Q2MD2M=T_2M3P*(AUX01*SP1P3P - AUX07     )*CF2
             Q2MD3P=T_2M3P*(AUX01*SP1P2M - AUX08     )*CF3
             AUX09=Q2PD0+Q2MD0
@@ -1237,14 +1237,14 @@ CONTAINS
             AUX00 =Q_2P3M+Q_2M3P   ! Same as in +Delta1, can be commented out
             !
             !...............Computes the derived terms components (dQ/dF)
-            Q2PD0 =T_2P3M*(AUX03*V1_4   - SP1M*AUX04)*CF0
-            Q2PD1 =T_2P3M*(AUX03        - SP0 *AUX04)*CF1
-            Q2PD2P=T_2P3M*(AUX01*SP1M3M - AUX07     )*CF2
-            Q2PD3M=T_2P3M*(AUX01*SP1M2P - AUX08     )*CF3
-            Q2MD0 =T_2M3P*(AUX05*V1_4   - SP1M*AUX06)*CF0
-            Q2MD1 =T_2M3P*(AUX03        - SP0 *AUX06)*CF1
-            Q2MD2M=T_2M3P*(AUX01*SP1M3P - AUX07     )*CF2
-            Q2MD3P=T_2M3P*(AUX01*SP1M2M - AUX08     )*CF3
+            Q2PD0 =T_2M3P*(AUX03*V1_4   - SP1M*AUX04)*CF0
+            Q2PD1 =T_2M3P*(AUX03        - SP0 *AUX04)*CF1
+            Q2PD2P=T_2M3P*(AUX01*SP1M3M - AUX07     )*CF2
+            Q2PD3M=T_2M3P*(AUX01*SP1M2P - AUX08     )*CF3
+            Q2MD0 =T_2P3M*(AUX05*V1_4   - SP1M*AUX06)*CF0
+            Q2MD1 =T_2P3M*(AUX05        - SP0 *AUX06)*CF1 ! bux fix from Aron: AUX03 -> AUX05
+            Q2MD2M=T_2P3M*(AUX01*SP1M3P - AUX07     )*CF2 ! and M <-> P switch in 2M3P <-> 2PM3 ...
+            Q2MD3P=T_2P3M*(AUX01*SP1M2M - AUX08     )*CF3
             AUX09=Q2PD0+Q2MD0
             AUX10=Q2PD1+Q2MD1
             !
